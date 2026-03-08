@@ -1,0 +1,92 @@
+{
+  "name": "codex-app",
+  "productName": "Codex",
+  "version": "26.305.950",
+  "description": "Codex",
+  "author": {
+    "name": "OpenAI",
+    "email": "support@openai.com"
+  },
+  "homepage": "https://openai.com/",
+  "private": true,
+  "main": ".vite/build/main.js",
+  "codexBuildFlavor": "prod",
+  "codexBuildNumber": "863",
+  "scripts": {
+    "extract:dmg": "node ./scripts/extract-dmg.mjs",
+    "sync:upstream": "node ./scripts/sync-upstream.mjs",
+    "fetch:linux-binaries": "node ./scripts/fetch-linux-binaries.mjs",
+    "icons": "node ./scripts/generate-icons.mjs",
+    "prepare:linux": "node ./scripts/prepare-linux.mjs",
+    "build:linux": "node ./scripts/build-linux.mjs",
+    "install:desktop": "node ./scripts/install-desktop-integration.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.4.6",
+    "node-pty": "1.1.0",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.1.0",
+    "electron": "40.0.0",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.openai.codex",
+    "productName": "Codex",
+    "copyright": "© OpenAI",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      ".vite/**/*",
+      "webview/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*",
+      "node_modules/node-pty/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/linux-x64/codex",
+        "to": "codex"
+      },
+      {
+        "from": "vendor/linux-x64/rg",
+        "to": "rg"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "Codex",
+        "schemes": [
+          "codex"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "rpm"
+      ],
+      "artifactName": "codex-app-${version}-${arch}.${ext}",
+      "category": "Development",
+      "executableName": "codex-app",
+      "icon": "build/icons/png",
+      "maintainer": "OpenAI <support@openai.com>",
+      "desktop": {
+        "entry": {
+          "Name": "Codex",
+          "Comment": "OpenAI Codex desktop application",
+          "Categories": "Development;",
+          "MimeType": "x-scheme-handler/codex;",
+          "StartupWMClass": "Codex"
+        }
+      }
+    }
+  }
+}
